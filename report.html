@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Report - JobsPlanet</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <div class="brand"><span class="brand-light">Jobs</span>Planet</div>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="jobs.html">Jobs</a>
+        <a href="post-job.html">How it works</a>
+        <a href="report.html" class="active">Project Report</a>
+      </nav>
+      <div class="header-actions"><a class="ghost-btn" href="login.html">Login</a><a class="button" href="register.html">Sign Up</a></div>
+    </div>
+  </header>
+  <main class="container section">
+    <div class="section-title"><h2>Final Year Project Report</h2><p class="sub">Detailed system design, features, and demo steps for submission.</p></div>
+    <div class="card"><h3>Project Title</h3><p>JobsPlanet - Smart Job Portal for Candidates and Employers.</p></div>
+    <div class="card"><h3>Tech Stack</h3><ul><li>Node.js + Express backend</li><li>MongoDB for data storage</li><li>HTML/CSS/JavaScript frontend</li><li>APIs for jobs, auth, and applications</li></ul></div>
+    <div class="card"><h3>Core Features</h3><ul><li>User register/login for candidates and employers</li><li>Employer job posting and applicant tracking</li><li>Candidate job browsing and apply flow</li><li>Real-time job list, statistics, and responsive design</li></ul></div>
+    <div class="card"><h3>Testing</h3><p>Manual test cases executed: sign up, login, post job, apply job, view posted jobs, and API endpoints validation.</p></div>
+    <div class="card"><h3>Submission Notes</h3><p>Run server with <code>node server.js</code>. Visit <code>http://localhost:5000/index.html</code>. Use sample data in UI to demonstrate workflows.</p></div>
+    <div class="card"><h3>How to register a company and hire employees</h3><ol><li>Go to <strong>Register</strong> and choose <em>Employer</em> role.</li><li>Login as employer, then go to <strong>Post Job</strong> and fill job details.</li><li>Applicants will apply from <strong>Jobs</strong> page. View applications in backend logs or use admin summary for now.</li><li>For better demo, use <strong>Admin</strong> page to view all companies, employees, open jobs, and feedback.</li></ol></div>
+    <div class="card"><h3>Future Improvements</h3><ul><li>Real JWT authentication, role guards, and password reset</li><li>Use a CSS framework and better animations</li><li>Admin dashboard and analytics</li></ul></div>
+  </main>
+  <footer class="site-footer"><div class="container"><p>© 2026 JobsPlanet Project</p></div></footer>
+</body>
+</html>

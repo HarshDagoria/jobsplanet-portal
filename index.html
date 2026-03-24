@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JobsPlanet - Job Portal</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <div class="brand"><span class="brand-light">Jobs</span>Planet</div>
+      <nav class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="jobs.html">How it works</a>
+        <a href="admin.html">Admin</a>
+        <a href="jobs.html">Contact</a>
+      </nav>
+      <div class="header-actions"><a class="ghost-btn" href="login.html">Login</a><a class="button" href="register.html">Sign Up</a></div>
+    </div>
+  </header>
+
+  <main class="container hero-section">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">250+ Jobs Posted Daily</span>
+        <h1>Find Your <span class="highlight">Dream Job</span><br />With Your Interest And Skills</h1>
+        <p class="hero-text">Search and apply for roles from top companies with a simple, fast, and smart job portal interface. Build your career today.</p>
+        <div class="hero-actions"><a class="button" href="jobs.html">Browse Jobs</a><span class="stat">20k+ daily active users</span></div>
+      </div>
+      <div class="hero-visual">
+        <div class="banner-pill">250+ Jobs Post Daily</div>
+        <div class="people-image"><img src="hero-image.jpeg" alt="JobsPlanet team" style="width:100%; height:100%; object-fit:cover; border-radius:22px; border:3px solid rgba(255,255,255,0.55);"></div>
+      </div>
+    </div>
+  </main>
+
+  <section class="container section stats-row">
+    <div class="stat-card"><h3>250K+</h3><p>Active Candidates</p></div>
+    <div class="stat-card"><h3>180K+</h3><p>Jobs Filled</p></div>
+    <div class="stat-card"><h3>12K+</h3><p>Verified Companies</p></div>
+    <div class="stat-card"><h3>95%</h3><p>Candidate Success</p></div>
+  </section>
+
+  <section class="container section">
+    <div class="section-title"><h2>Top Hiring Companies</h2></div>
+    <div class="companies-grid">
+      <div class="company-pill">Google</div><div class="company-pill">Amazon</div><div class="company-pill">Microsoft</div><div class="company-pill">Tesla</div><div class="company-pill">Meta</div><div class="company-pill">Infosys</div>
+    </div>
+  </section>
+
+  <section class="container section">
+    <div class="section-title"><h2>How companies register and hire</h2><p class="sub">Quick steps for employers to post jobs and get candidates fast.</p></div>
+    <div class="steps-grid">
+      <article class="step-card"><h3>1) Sign up as Employer</h3><p>Use the sign-up form and choose role as Employer/Company.</p></article>
+      <article class="step-card"><h3>2) Post jobs</h3><p>Go to Post Job page, fill details, and publish your vacancies.</p></article>
+      <article class="step-card"><h3>3) Review applicants</h3><p>Check candidate applications and contact your best matches.</p></article>
+      <article class="step-card"><h3>4) Hire employees</h3><p>Send offer to selected candidates and onboard your new team.</p></article>
+    </div>
+  </section>
+
+  <section class="container section">
+    <div class="section-title"><h2>Easy Steps To Get Your Dream Job With Our Platform</h2></div>
+    <div class="steps-grid">
+      <article class="step-card"><h3>Create Account</h3><p>Register quickly and complete your profile.</p></article>
+      <article class="step-card"><h3>Upload Resume</h3><p>Upload your resume and skills to match better jobs.</p></article>
+      <article class="step-card"><h3>Search Job</h3><p>Filter roles and find your best fit fast.</p></article>
+      <article class="step-card"><h3>Apply Dream Job</h3><p>Submit applications and manage responses.</p></article>
+    </div>
+  </section>
+
+  <section class="container section">
+    <div class="section-title"><h2>Popular Jobs</h2></div>
+    <div id="latestJobs" class="cards"></div>
+  </section>
+
+  <footer class="site-footer"><div class="container"><p>© 2026 JobsPlanet. Final year project.</p></div></footer>
+
+  <script>
+    async function loadJobs() {
+      const fallback = [
+        { title: 'Full Stack Developer', company: 'Google', location: 'Remote', type: 'Full-time', salary: '₹30L PA', description: 'Build scalable web apps.', skills: 'React, Node' },
+        { title: 'Data Analyst', company: 'Amazon', location: 'Seattle', type: 'Full-time', salary: '₹22L PA', description: 'Analyze data to drive decisions.', skills: 'SQL, Python' },
+        { title: 'DevOps Engineer', company: 'Netflix', location: 'Remote', type: 'Full-time', salary: '₹28L PA', description: 'Manage cloud pipelines.', skills: 'AWS, Docker' },
+        { title: 'Product Manager', company: 'Tesla', location: 'Austin', type: 'Full-time', salary: '₹27L PA', description: 'Run product roadmaps.', skills: 'Agile, Strategy' }
+      ];
+      try {
+        const res = await fetch('/api/jobs');
+        const jobs = await res.json();
+        const list = document.getElementById('latestJobs');
+        const allJobs = Array.isArray(jobs) && jobs.length > 0 ? jobs : fallback;
+        list.innerHTML = allJobs.slice(0, 4).map(j => `<div class="card"><h3>${j.title}</h3><p><strong>${j.company}</strong> · ${j.location}</p><p>${j.description.slice(0, 80)}...</p><div class="job-meta"><span>${j.type}</span><span>${j.salary}</span></div></div>`).join('');
+      } catch (err) {
+        document.getElementById('latestJobs').innerHTML = fallback.slice(0,4).map(j => `<div class="card"><h3>${j.title}</h3><p><strong>${j.company}</strong> · ${j.location}</p><p>${j.description}</p><div class="job-meta"><span>${j.type}</span><span>${j.salary}</span></div></div>`).join('');
+      }
+    }
+    loadJobs();
+  </script>
+</body>
+</html>

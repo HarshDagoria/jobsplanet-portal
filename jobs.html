@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>Jobs - JobPortal</title><link rel="stylesheet" href="css/style.css"/></head><body><header class="site-header"><div class="container nav-wrap"><div class="brand"><span class="brand-light">Jobs</span>Planet</div><nav class="nav-links"><a href="index.html">Home</a><a href="jobs.html" class="active">Jobs</a><a href="post-job.html">How it works</a><a href="admin.html">Admin</a><a href="report.html">Project Report</a><a href="login.html">Login</a><a href="register.html">Register</a></nav><div class="header-actions"><a class="ghost-btn" href="login.html">Login</a><a class="button" href="register.html">Sign Up</a></div></div></header><main class="container"><section class="section"><div class="section-title"><h2>Popular Jobs</h2><p class="sub">Join thousands of active candidates and apply instantly.</p></div><div class="stats-row"><div class="stat-card"><h3>18,478</h3><p>New jobs this week</p></div><div class="stat-card"><h3>1,952</h3><p>Companies hiring</p></div><div class="stat-card"><h3>92%</h3><p>Application success</p></div><div class="stat-card"><h3>320k</h3><p>Active candidates</p></div></div></section><div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;"><h2>All Jobs</h2><button class="button" onclick="logout()">Logout</button></div><div id="loginInfo" class="alert" style="display:none"></div><div id="jobsList"></div></main><script>const user=JSON.parse(localStorage.getItem('jobPortalUser')||'null');if(user){document.getElementById('loginInfo').style.display='block';document.getElementById('loginInfo').innerHTML=`Logged in as <strong>${user.name}</strong> (${user.role})`;}
+async function loadJobs(){const res=await fetch('/api/jobs');const jobs=await res.json();const out=document.getElementById('jobsList');if(!jobs.length){out.innerHTML='<div class="card">No jobs yet.</div>';return;}out.innerHTML=jobs.map(job=>{const applied=user?job.applicants?.some(a=>a.userId===user._id):false;const action=user&&user.role==='candidate'?`<button class="button" style="background:#22a46b" onclick="apply('${job._id}')">${applied?'Applied':'Apply'}</button>`:'';return `<div class="card"><h3>${job.title}</h3><p><strong>${job.company}</strong> · ${job.location} · ${job.type}</p><p>${job.description}</p><p><strong>Skills:</strong> ${job.skills}</p><p><strong>Salary:</strong> ${job.salary} · Applicants: ${job.applicants?.length||0}</p>${action}</div>`;}).join('');}
+async function apply(jobId){if(!user){alert('Login first');window.location='login.html';return;}if(user.role!=='candidate'){alert('Only candidate can apply');return;}const res=await fetch(`/api/jobs/${jobId}/apply`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:user._id,name:user.name,email:user.email})});const body=await res.json();if(!res.ok){alert(body.message||'Could not apply');return;}alert('Application sent');loadJobs();}
+function logout(){localStorage.removeItem('jobPortalUser');window.location='index.html';}
+
+const sampleJobs = [
+  { title:'Senior UI/UX Designer', company:'Google', location:'New York, NY', type:'Full-time', salary:'₹25L PA', description:'Design user-centered products for global teams.', skills:'Figma, UX Research, Prototyping', applicants:210, _id:'fake1' },
+  { title:'Data Analyst', company:'Amazon', location:'Seattle, WA', type:'Full-time', salary:'₹18L PA', description:'Analyze product data and build dashboards.', skills:'SQL, Python, Tableau', applicants:310, _id:'fake2' },
+  { title:'React Developer', company:'Microsoft', location:'Remote', type:'Contract', salary:'₹20L PA', description:'Build enterprise web apps with React and TypeScript.', skills:'React, TS, Redux', applicants:180, _id:'fake3' },
+  { title:'HR Business Partner', company:'Meta', location:'Austin, TX', type:'Full-time', salary:'₹16L PA', description:'Manage hiring operations for product teams.', skills:'HRMS, Communication', applicants:130, _id:'fake4' },
+];
+
+async function loadJobs(){
+  try {
+    const res = await fetch('/api/jobs');
+    const jobs = await res.json();
+    const out=document.getElementById('jobsList');
+    const allJobs = (Array.isArray(jobs) && jobs.length>0) ? jobs : sampleJobs;
+    out.innerHTML = allJobs.map(job=>{
+      const applied = user?job.applicants?.some(a=>a.userId===user._id):false;
+      const action = user&&user.role==='candidate'?`<button class="button" style="background:#22a46b" onclick="apply('${job._id}')">${applied?'Applied':'Apply'}</button>`:'';
+      return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3>${job.title}</h3><span style="font-size:.8rem;color:#1f3f92;font-weight:700;">${job.type}</span></div><p><strong>${job.company}</strong> · ${job.location}</p><p>${job.description}</p><p><strong>Skills:</strong> ${job.skills || 'N/A'}</p><p><strong>Salary:</strong> ${job.salary || '₹12L PA'} · Applicants: ${job.applicants?.length || job.applicants || 0}</p>${action}</div>`;
+    }).join('');
+  } catch (err) {
+    document.getElementById('jobsList').innerHTML = '<div class="card">Unable to load jobs.</div>';
+  }
+}
+
+loadJobs();</script></body></html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard - JobsPlanet</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <div class="brand"><span class="brand-light">Jobs</span>Planet</div>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="jobs.html">Jobs</a>
+        <a href="post-job.html">How it works</a>
+        <a href="admin.html" class="active">Admin</a>
+      </nav>
+      <div class="header-actions"><a class="ghost-btn" href="login.html">Login</a><a class="button" href="register.html">Sign Up</a></div>
+    </div>
+  </header>
+
+  <main class="container section">
+    <div class="section-title"><h2>Admin Dashboard</h2><p class="sub">View all companies, employees, open jobs, and feedback.</p></div>
+    <div id="countRow" class="stats-row"></div>
+    <section class="section"><h3>Companies Hiring</h3><div id="companiesList"></div></section>
+    <section class="section"><h3>Employees Seeking Jobs</h3><div id="employeesList"></div></section>
+    <section class="section"><h3>Open Jobs</h3><div id="adminJobs" class="cards"></div></section>
+    <section class="section"><h3>Feedback</h3><div id="feedbackList"></div></section>
+  </main>
+  <footer class="site-footer"><div class="container"><p>© 2026 JobsPlanet Admin</p></div></footer>
+
+  <script>
+    async function loadAdmin() {
+      const res = await fetch('/api/admin/summary');
+      const data = await res.json();
+      document.getElementById('countRow').innerHTML = `
+        <div class="stat-card"><h3>${data.companies.length}</h3><p>Companies</p></div>
+        <div class="stat-card"><h3>${data.employees.length}</h3><p>Employees</p></div>
+        <div class="stat-card"><h3>${data.jobs.length}</h3><p>Open Jobs</p></div>
+        <div class="stat-card"><h3>${data.feedbacks.length}</h3><p>Feedback entries</p></div>
+      `;
+      document.getElementById('companiesList').innerHTML = data.companies.map(c => `<div class="card"><strong>${c.name}</strong><p>${c.email}</p><p>since ${new Date(c.createdAt).toDateString()}</p></div>`).join('') || '<div class="card">No companies yet.</div>';
+      document.getElementById('employeesList').innerHTML = data.employees.map(e => `<div class="card"><strong>${e.name}</strong><p>${e.email}</p><p>since ${new Date(e.createdAt).toDateString()}</p></div>`).join('') || '<div class="card">No employees yet.</div>';
+      document.getElementById('adminJobs').innerHTML = data.jobs.slice(0,20).map(j => `<div class="card"><h3>${j.title}</h3><p>${j.company} · ${j.location}</p><p>${j.type} · ${j.salary}</p></div>`).join('');
+      document.getElementById('feedbackList').innerHTML = data.feedbacks.map(f=>`<div class="card"><p>"${f.text}"</p><p style="font-weight:700;color:#1f3f92">- ${f.source}</p></div>`).join('');
+    }
+    loadAdmin();
+  </script>
+</body>
+</html>
